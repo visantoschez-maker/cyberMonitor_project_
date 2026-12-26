@@ -34,6 +34,7 @@ services:
         condition: service_healthy
     networks:
       - app_net
+    volumes:./app/php/public: /var/www/html
 
 networks:
   app_net:
