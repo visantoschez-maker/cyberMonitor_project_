@@ -4,8 +4,8 @@ services:
     container_name: mysql_db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_NAME}
-      MYSQL_DATABASE: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
       MYSQL_USER: ${DB_USERNAME}
       MYSQL_PASSWORD: ${DB_USERNAME_PASSWORD}
     ports:
@@ -20,12 +20,12 @@ services:
       timeout: 5s
       retries: 5
 
-  phpmyadmin:
+   phpmyadmin:
     image: phpmyadmin:latest
     container_name: phpmyadmin_ui
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "127.0.0.1:8081:80"
     environment:
       PMA_HOST: db
       PMA_PORT: 3306
@@ -34,7 +34,20 @@ services:
         condition: service_healthy
     networks:
       - app_net
-    volumes:./app/php/public: /var/www/html
+
+  php:
+    image: php:8.3-apache
+    container_name: cybermonitor_php
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./app/php/public:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app_net
 
 networks:
   app_net:
