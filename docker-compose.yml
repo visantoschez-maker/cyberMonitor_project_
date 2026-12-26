@@ -19,8 +19,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-
-   phpmyadmin:
+  phpmyadmin:
     image: phpmyadmin:latest
     container_name: phpmyadmin_ui
     restart: unless-stopped
